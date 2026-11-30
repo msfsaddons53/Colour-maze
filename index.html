@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#fcf9f2" />
+    <meta name="description" content="A quiet colour puzzle. Slide and push the discs along the tracks to match the pattern, across 100 levels." />
+    <title>Colour Maze</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23fcf9f2'/%3E%3Ccircle cx='11' cy='11' r='5' fill='%23d85d54'/%3E%3Ccircle cx='22' cy='11' r='5' fill='%23f3bd3f'/%3E%3Ccircle cx='11' cy='22' r='5' fill='%23628c60'/%3E%3Ccircle cx='22' cy='22' r='5' fill='%234199b8'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <div class="game-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="Colour Maze home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span>Colour Maze</span>
+        </a>
+        <nav class="header-actions" aria-label="Game controls">
+          <button id="levels-button" class="text-button" type="button">Levels</button>
+          <button id="settings-button" class="icon-button" type="button" aria-label="Settings" title="Settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h7m5 0h4M4 17h3m5 0h8"/><circle cx="13.5" cy="7" r="2.5"/><circle cx="9.5" cy="17" r="2.5"/></svg>
+          </button>
+          <button id="help-button" class="icon-button help-button" type="button" aria-label="How to play" title="How to play">?</button>
+        </nav>
+      </header>
+
+      <main id="main" class="game-main">
+        <div class="level-heading">
+          <div class="mode-selector" role="group" aria-label="Game mode">
+            <button id="mode-classic" class="mode-button" type="button" aria-pressed="true">Classic</button>
+            <button id="mode-shapes" class="mode-button" type="button" aria-pressed="false">Shapes</button>
+          </div>
+          <p id="level-caption" class="level-caption">A little space to think</p>
+          <h1>Level <span id="level-number">1</span></h1>
+          <span id="difficulty-badge" class="difficulty-badge">Getting started</span>
+        </div>
+
+        <section class="target-section" aria-label="Target arrangement">
+          <p id="target-label" class="target-label">Match this pattern</p>
+          <div class="target-frame"><svg id="target-pattern" role="img" aria-label="The colour pattern to match"></svg></div>
+        </section>
+
+        <section class="board-section" aria-label="Puzzle">
+          <svg id="game-board" aria-label="Slide the coloured discs along the tracks" aria-describedby="status-text"></svg>
+        </section>
+
+        <section id="tutorial-panel" class="tutorial-panel" aria-label="First level guide" hidden>
+          <div class="tutorial-content">
+            <span class="tutorial-kicker">Let’s try it</span>
+            <p id="tutorial-copy">Watch how a disc moves, then follow the arrow yourself.</p>
+          </div>
+          <div class="tutorial-actions">
+            <button id="tutorial-demo-button" class="button button-small" type="button">Show me</button>
+            <button id="tutorial-skip-button" class="text-button" type="button">Skip guide</button>
+          </div>
+        </section>
+
+        <footer class="game-footer">
+          <p id="status-text" class="status-text" role="status" aria-live="polite">Loading your puzzle…</p>
+          <button id="restart-button" class="button restart-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1.7 7M4 4v6h6"/></svg>
+            <span>Restart</span>
+          </button>
+          <p class="restart-note">Back to this level’s starting positions.</p>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="restart-dialog" aria-labelledby="restart-title">
+      <div class="dialog-content">
+        <span class="dialog-eyebrow">Fresh start</span>
+        <h2 id="restart-title">Restart this level?</h2>
+        <p>The discs will return to their original positions. The pattern stays the same.</p>
+        <div class="dialog-actions">
+          <button id="cancel-restart" class="button button-secondary" type="button" autofocus>Keep playing</button>
+          <button id="confirm-restart" class="button button-primary" type="button">Restart</button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="levels-dialog" class="levels-dialog" aria-labelledby="levels-title">
+      <div class="dialog-content">
+        <div class="dialog-heading"><div><span class="dialog-eyebrow">One pattern at a time</span><h2 id="levels-title">Your levels</h2></div><button class="close-button" data-close-dialog="levels-dialog" type="button" aria-label="Close levels">×</button></div>
+        <p class="dialog-intro">100 puzzles, a little more to untangle each time.</p>
+        <div class="level-legend"><span><i class="legend-complete" aria-hidden="true"></i>Completed</span><span><i class="legend-current" aria-hidden="true"></i>Current</span></div>
+        <div id="levels-grid" class="levels-grid" aria-label="Choose a level"></div>
+      </div>
+    </dialog>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <div class="dialog-content">
+        <div class="dialog-heading"><div><span class="dialog-eyebrow">How to play</span><h2 id="help-title">Make the colours match.</h2></div><button class="close-button" data-close-dialog="help-dialog" type="button" aria-label="Close help">×</button></div>
+        <ol class="help-steps">
+          <li><span class="step-number">1</span><div><strong>Look at the pattern.</strong><p id="help-goal-copy">Each colour has a place. Recreate the arrangement shown above your board.</p></div></li>
+          <li><span class="step-number">2</span><div><strong>Slide along the tracks.</strong><p>Hold a disc and drag it with your mouse or finger. It can push the discs ahead when there’s room.</p></div></li>
+          <li><span class="step-number">3</span><div><strong>Make room to rearrange.</strong><p>Use the spaces at either end of the track. Correctly placed discs can still move until the whole pattern matches.</p></div></li>
+        </ol>
+        <p class="help-note">Take your time. Restart always brings back the same starting arrangement.</p>
+        <div class="dialog-actions"><button id="replay-tutorial" class="button button-primary" type="button">Try the first-level guide</button></div>
+      </div>
+    </dialog>
+
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <div class="dialog-content">
+        <div class="dialog-heading"><div><span class="dialog-eyebrow">Make it yours</span><h2 id="settings-title">Settings</h2></div><button class="close-button" data-close-dialog="settings-dialog" type="button" aria-label="Close settings">×</button></div>
+        <label class="setting-row" for="symbols-toggle"><span><strong>Letters on colours</strong><small id="colour-labels-copy">Show R, Y, G and B on the discs and pattern.</small></span><input id="symbols-toggle" type="checkbox" role="switch" /></label>
+        <p class="help-note">Your position and progress are saved automatically in this browser.</p>
+      </div>
+    </dialog>
+
+    <dialog id="win-dialog" class="win-dialog" aria-labelledby="win-title" aria-describedby="win-copy">
+      <div class="dialog-content">
+        <div class="win-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <span id="win-eyebrow" class="dialog-eyebrow">Every colour in its place</span>
+        <h2 id="win-title">Pattern complete.</h2>
+        <p id="win-copy">Nicely arranged. Ready for the next one?</p>
+        <div class="dialog-actions"><button id="next-level-button" class="button button-primary" type="button">Next level</button><button id="replay-level-button" class="text-button" type="button">Play this level again</button></div>
+      </div>
+    </dialog>
+    <noscript><div class="noscript-message">Colour Maze needs JavaScript to move the discs. Please enable it in your browser and reload.</div></noscript>
+  </body>
+</html>
